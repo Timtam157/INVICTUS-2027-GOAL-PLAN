@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invictus 2027 Goal Plan &amp; Q1 Blueprint</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-canvas: #08080a;
+      --card-left: #160e10;
+      --card-right: #4a1721;
+      --kicker: #a63d4e;
+      --heading: #f3f2f2;
+      --body: #e6e4e4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-canvas);
+      color: var(--body);
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+    }
+
+    .deck-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--bg-canvas);
+      padding: 16px 16px 76px 16px;
+    }
+
+    .slide-frame {
+      position: relative;
+      width: 100%;
+      max-width: 1280px;
+      aspect-ratio: 16 / 9;
+      max-height: calc(100vh - 96px);
+      background-color: var(--bg-canvas);
+      overflow: hidden;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(28px, 5vw, 72px) clamp(32px, 6.5vw, 96px);
+    }
+
+    .slide-frame.is-active {
+      display: flex;
+    }
+
+    .kicker {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(11px, 1.15vw, 15px);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--kicker);
+      margin: 0 0 clamp(10px, 1.4vh, 16px) 0;
+    }
+
+    .slide-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(28px, 3.8vw, 52px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--heading);
+      margin: 0 0 clamp(22px, 3.6vh, 42px) 0;
+    }
+
+    .cover-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(44px, 7.2vw, 96px);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: 0.015em;
+      text-transform: uppercase;
+      color: var(--heading);
+      margin: 0;
+      max-width: 920px;
+    }
+
+    .cover-rule {
+      width: clamp(56px, 6.5vw, 92px);
+      height: 3px;
+      background-color: var(--card-right);
+      margin: clamp(22px, 3.4vh, 36px) 0;
+    }
+
+    .cover-quote {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(15px, 1.75vw, 24px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--body);
+      margin: 0;
+      max-width: 780px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2.8vw, 40px);
+      width: 100%;
+      flex: 1 1 auto;
+      max-height: 450px;
+    }
+
+    .card-left {
+      background-color: var(--card-left);
+      border-radius: 16px;
+      padding: clamp(24px, 3.4vw, 46px) clamp(24px, 3.6vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .card-right {
+      background-color: var(--card-right);
+      border-radius: 16px;
+      padding: clamp(24px, 3.4vw, 46px) clamp(24px, 3.6vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .card-heading-left {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--kicker);
+      margin: 0 0 clamp(16px, 2.4vh, 28px) 0;
+    }
+
+    .card-heading-right {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 2.4vw, 34px);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--heading);
+      margin: 0 0 clamp(16px, 2.4vh, 28px) 0;
+    }
+
+    .card-list {
+      list-style: disc;
+      padding-left: clamp(18px, 1.8vw, 24px);
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(10px, 1.45vh, 18px);
+    }
+
+    .card-list li {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(14px, 1.48vw, 21px);
+      font-weight: 400;
+      line-height: 1.45;
+      color: var(--body);
+    }
+
+    /* Slide 3 independent card scrolling in fullscreen and 16:9 viewport modes */
+    .slide-frame--biz-push-pull {
+      justify-content: flex-start;
+    }
+
+    .slide-frame--biz-push-pull .slide-title {
+      margin-bottom: clamp(14px, 2.2vh, 28px);
+    }
+
+    .slide-frame--biz-push-pull .cards-grid {
+      max-height: none;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .slide-frame--biz-push-pull .card-left,
+    .slide-frame--biz-push-pull .card-right {
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-bottom: clamp(28px, 3.6vw, 48px);
+    }
+
+    /* Dense scrollable card slides (Review, Financial Plan, Month 1 Plan) */
+    .slide-frame--review,
+    .slide-frame--finance,
+    .slide-frame--month1 {
+      justify-content: flex-start;
+    }
+
+    .slide-frame--review .slide-title,
+    .slide-frame--finance .slide-title,
+    .slide-frame--month1 .slide-title {
+      margin-bottom: clamp(14px, 2.2vh, 26px);
+    }
+
+    .slide-frame--review .cards-grid,
+    .slide-frame--finance .cards-grid,
+    .slide-frame--month1 .cards-grid {
+      max-height: none;
+      min-height: 0;
+      align-items: stretch;
+    }
+
+    .slide-frame--review .card-left,
+    .slide-frame--review .card-right,
+    .slide-frame--finance .card-left,
+    .slide-frame--finance .card-right,
+    .slide-frame--month1 .card-left,
+    .slide-frame--month1 .card-right {
+      padding: clamp(18px, 2.2vw, 28px) clamp(20px, 2.6vw, 32px);
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .slide-frame--review .card-heading-left,
+    .slide-frame--review .card-heading-right,
+    .slide-frame--finance .card-heading-left,
+    .slide-frame--finance .card-heading-right,
+    .slide-frame--month1 .card-heading-left,
+    .slide-frame--month1 .card-heading-right {
+      margin-bottom: clamp(10px, 1.4vh, 16px);
+      font-size: clamp(20px, 2vw, 28px);
+    }
+
+    .slide-frame--review .card-list--dense {
+      gap: clamp(5px, 0.72vh, 9px);
+    }
+
+    .slide-frame--review .card-list--dense li {
+      font-size: clamp(12.5px, 1.12vw, 15.5px);
+      line-height: 1.32;
+    }
+
+    .slide-frame--finance .card-list--dense,
+    .slide-frame--month1 .card-list--dense {
+      gap: clamp(8px, 1vh, 12px);
+    }
+
+    .slide-frame--finance .card-list--dense li,
+    .slide-frame--month1 .card-list--dense li {
+      font-size: clamp(12.5px, 1.15vw, 16px);
+      line-height: 1.38;
+    }
+
+    .month1-quote {
+      margin: clamp(14px, 2vh, 22px) auto 0 auto;
+      padding: clamp(12px, 1.6vh, 18px) clamp(18px, 2.6vw, 32px);
+      max-width: 980px;
+      width: 100%;
+      background-color: var(--card-left);
+      border-left: 4px solid var(--card-right);
+      border-radius: 12px;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(13px, 1.25vw, 18px);
+      font-style: italic;
+      line-height: 1.45;
+      color: var(--body);
+      flex-shrink: 0;
+    }
+
+    /* Matching custom burgundy/black scrollbars across all scrollable containers */
+    .slide-frame,
+    .card-left,
+    .card-right {
+      scrollbar-width: thin;
+      scrollbar-color: var(--card-right) transparent;
+    }
+
+    .slide-frame::-webkit-scrollbar,
+    .card-left::-webkit-scrollbar,
+    .card-right::-webkit-scrollbar {
+      width: 7px;
+    }
+
+    .slide-frame::-webkit-scrollbar-track,
+    .card-left::-webkit-scrollbar-track,
+    .card-right::-webkit-scrollbar-track {
+      background: transparent;
+      margin: 8px 0;
+    }
+
+    .slide-frame::-webkit-scrollbar-thumb,
+    .card-left::-webkit-scrollbar-thumb {
+      background-color: #3a141c;
+      border-radius: 999px;
+    }
+
+    .card-right::-webkit-scrollbar-thumb {
+      background-color: rgba(8, 8, 10, 0.55);
+      border-radius: 999px;
+    }
+
+    .slide-frame::-webkit-scrollbar-thumb:hover,
+    .card-left::-webkit-scrollbar-thumb:hover,
+    .card-right::-webkit-scrollbar-thumb:hover {
+      background-color: var(--kicker);
+    }
+
+    /* Compact 4x3 KPI grid for Slide 5 adapted from reference layout */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(10px, 1.4vw, 18px);
+      width: 100%;
+    }
+
+    .kpi-tile {
+      background-color: var(--card-left);
+      border: 1px solid #2b171d;
+      border-radius: 12px;
+      padding: clamp(12px, 1.5vw, 20px) clamp(14px, 1.7vw, 22px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .kpi-tile--highlight {
+      background-color: var(--card-right);
+      border-color: var(--kicker);
+    }
+
+    .kpi-value {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(22px, 2.35vw, 34px);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--heading);
+      margin: 0 0 5px 0;
+      letter-spacing: 0.01em;
+    }
+
+    .kpi-label {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(10px, 0.92vw, 13px);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--kicker);
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .kpi-tile--highlight .kpi-label {
+      color: var(--body);
+    }
+
+    .nav-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background-color: var(--bg-canvas);
+      border-top: 1px solid #1d1417;
+      z-index: 30;
+      padding: 0 16px;
+    }
+
+    .nav-btn {
+      background-color: var(--card-left);
+      color: var(--heading);
+      border: 1px solid #2d1b20;
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn:hover:not(:disabled) {
+      background-color: var(--card-right);
+      border-color: var(--kicker);
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .slide-counter {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      color: var(--body);
+      min-width: 64px;
+      text-align: center;
+    }
+
+    @media (max-width: 820px) {
+      .slide-frame {
+        aspect-ratio: auto;
+        height: 100%;
+        max-height: none;
+        justify-content: flex-start;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-height: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="deck-viewport" id="deckViewport" aria-label="Presentation Slides">
+    <section class="slide-frame is-active" data-slide="0" aria-label="Slide 1 of 8">
+      <p class="kicker">SHEFFIELD // INVICTUS 2027</p>
+      <h1 class="cover-title">2027 INVICTUS<br />GOAL PLAN &amp; Q1</h1>
+      <div class="cover-rule" aria-hidden="true"></div>
+      <p class="cover-quote">"Your next move matters more than your last mistake"</p>
+    </section>
+
+    <section class="slide-frame" data-slide="1" aria-label="Slide 2 of 8">
+      <p class="kicker">02 // 2027 GOALS</p>
+      <h2 class="slide-title">2027 GOALS: BUSINESS &amp; PERSONAL</h2>
+      <div class="cards-grid">
+        <div class="card-left">
+          <h3 class="card-heading-left">BUSINESS GOALS</h3>
+          <ul class="card-list">
+            <li>Run Sheffield office by age 21</li>
+            <li>Hit 12-20 sales consistently</li>
+            <li>Save £20,000 from sales</li>
+          </ul>
+        </div>
+        <div class="card-right">
+          <h3 class="card-heading-right">PERSONAL GOALS</h3>
+          <ul class="card-list">
+            <li>Weigh 85 kg body weight at 8-10% body fat</li>
+            <li>Complete a full planche</li>
+            <li>Save £8,000 from trading</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-frame slide-frame--biz-push-pull" data-slide="2" aria-label="Slide 3 of 8">
+      <p class="kicker">03 // BUSINESS MOTIVATION</p>
+      <h2 class="slide-title">BUSINESS GOALS: PUSH &amp; PULL</h2>
+      <div class="cards-grid">
+        <div class="card-left">
+          <h3 class="card-heading-left">PUSH</h3>
+          <ul class="card-list">
+            <li>Running the office at the age of 21 is a massive achievement, proof to myself and my family.</li>
+            <li>Hitting 12-20 consistently allows me to build a big team of absolute machines and promote people.</li>
+            <li>Saving £20,000 allows me to have £6,000 as x6 monthly expenses safety net, then put £3,000 into trading, with another £2,000 later, and finally £9,000 to pay for 3 tickets to New Zealand for Christmas.</li>
+          </ul>
+        </div>
+        <div class="card-right">
+          <h3 class="card-heading-right">PULL</h3>
+          <ul class="card-list">
+            <li>Someone can replace me for running the office if I don't do it.</li>
+            <li>Not doing 12-20 results in being stagnant both with financial goals and team building.</li>
+            <li>Not saving £20,000 means I go back to the lifestyle in Bristol of not having any savings or safety net, thus pressure.</li>
+            <li>Cant surprise sister and her husband with tickets to New Zealand,</li>
+            <li>Cant start trading which negatively impacts financial growth later on.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-frame" data-slide="3" aria-label="Slide 4 of 8">
+      <p class="kicker">04 // PERSONAL MOTIVATION</p>
+      <h2 class="slide-title">PERSONAL GOALS: PUSH &amp; PULL</h2>
+      <div class="cards-grid">
+        <div class="card-left">
+          <h3 class="card-heading-left">PUSH</h3>
+          <ul class="card-list">
+            <li>Hitting that body weight goal and body fat % boosts self confidence.</li>
+            <li>Achieving a full planche boost self confidence as roughly 0.0001% of people can do it.</li>
+            <li>Saving £10,000 from trading boost financial stability.</li>
+          </ul>
+        </div>
+        <div class="card-right">
+          <h3 class="card-heading-right">PULL</h3>
+          <ul class="card-list">
+            <li>Staying under-conditioned or missing 85 kg at 8-10% body fat.</li>
+            <li>Plateauing before unlocking a full planche.</li>
+            <li>Failing to build £8,000 from trading and delaying financial freedom.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-frame" data-slide="4" aria-label="Slide 5 of 8">
+      <p class="kicker">05 // CURRENT SITUATION</p>
+      <h2 class="slide-title" style="margin-bottom: clamp(14px, 2vh, 24px);">CURRENT SITUATION &amp; KPIs</h2>
+      <div class="kpi-grid" role="list" aria-label="Current situation KPIs">
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">0</p>
+          <p class="kpi-label">ON TEAM</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">4</p>
+          <p class="kpi-label">TRAINED PERSONALLY</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">67</p>
+          <p class="kpi-label">SALES</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">9.57</p>
+          <p class="kpi-label">WEEKLY AVG</p>
+        </div>
+
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">&pound;38,634.75</p>
+          <p class="kpi-label">RAISED PERSONALLY</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">56 (83.58%)</p>
+          <p class="kpi-label">OVER 35 DONORS</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">52</p>
+          <p class="kpi-label">AVG DONOR AGE</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">&pound;14.19</p>
+          <p class="kpi-label">AVG ACQUISITION</p>
+        </div>
+
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">2 (2.99%)</p>
+          <p class="kpi-label">AVG FAILS</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">9.1% (6)</p>
+          <p class="kpi-label">ATTRITION (CANCELLATIONS)</p>
+        </div>
+        <div class="kpi-tile" role="listitem">
+          <p class="kpi-value">89.6%</p>
+          <p class="kpi-label">GROUPS 1&ndash;3 SIGN-UPS</p>
+        </div>
+        <div class="kpi-tile kpi-tile--highlight" role="listitem">
+          <p class="kpi-value">5/5 (&#9733;&#9733;&#9733;&#9733;&#9733;)</p>
+          <p class="kpi-label">FUNDRAISER RATING</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-frame slide-frame--review" data-slide="5" aria-label="Slide 6 of 8">
+      <p class="kicker">06 // REVIEW</p>
+      <h2 class="slide-title">POSITIVES &amp; IMPROVEMENTS</h2>
+      <div class="cards-grid">
+        <div class="card-left">
+          <h3 class="card-heading-left">POSITIVES</h3>
+          <ul class="card-list card-list--dense">
+            <li>Hit 12-20 2 weeks in a row</li>
+            <li>New weekly PB of 16</li>
+            <li>Did 5 sales while training someone on their first day</li>
+            <li>More disciplined with weekly routines</li>
+            <li>Lots of improvement with training systems</li>
+            <li>Learning a lot about running an office through Dante and Zach</li>
+            <li>Piece average is 9 when it used to be roughly 5-6 in Bristol</li>
+            <li>Feel like there's progress now with achieving my goals for the future</li>
+            <li>Have a safety net now instead of scraping by like in Bristol</li>
+            <li>Built up a lot more in terms of self belief, skills, confidence, and really enjoying the opportunity of working under Zach and Dante in Sheffield</li>
+          </ul>
+        </div>
+        <div class="card-right">
+          <h3 class="card-heading-right">IMPROVEMENTS</h3>
+          <ul class="card-list card-list--dense">
+            <li>Main thing is I need to be hitting 12-20 consistently</li>
+            <li>Improve my retention for people I train</li>
+            <li>There's always room for improvement for working harder</li>
+            <li>Improving training skills</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-frame slide-frame--finance" data-slide="6" aria-label="Slide 7 of 8">
+      <p class="kicker">07 // FINANCIAL PLAN</p>
+      <h2 class="slide-title">2027 FINANCIAL PLAN</h2>
+      <div class="cards-grid">
+        <div class="card-left">
+          <h3 class="card-heading-left">MONTHLY CASH FLOW</h3>
+          <ul class="card-list card-list--dense">
+            <li>Monthly Income: £2,880 (£720/wk at 12 sales)</li>
+            <li>Monthly Expenses: £1,200 (could be £200 lower as a precaution)</li>
+            <li>Monthly Savings: £1,680 (£420/wk net saved)</li>
+            <li>Jan 2027 Note: No pay in first 2 weeks; savings start Week 3</li>
+          </ul>
+        </div>
+        <div class="card-right">
+          <h3 class="card-heading-right">MILESTONES</h3>
+          <ul class="card-list card-list--dense">
+            <li><strong>Step 0 — Pay off £600 debt:</strong> ~1.4 months (~2 weeks + 1 month after unpaid start; target mid-Feb 2027)</li>
+            <li><strong>Step 1 — £6,000 Safety Net (6x expenses):</strong> ~3.6 months (~15 weeks cumulative; target early-mid Jun 2027)</li>
+            <li><strong>Step 2 — £9,000 NZ Flights (3 tickets):</strong> ~5.4 months (~22 weeks step / ~9.0 months &amp; ~37 weeks cumulative; target late Nov 2027)</li>
+            <li><strong>Step 3 — £5,000 Trading Capital (£20k total):</strong> ~3.0 months (~12 weeks step / ~12.0 months &amp; ~49 weeks cumulative; target late Dec 2027 / early Jan 2028)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide-frame slide-frame--month1" data-slide="7" aria-label="Slide 8 of 8">
+      <p class="kicker">08 // MONTH 1 BLUEPRINT</p>
+      <h2 class="slide-title">JANUARY 2027 PLAN: THE FOUNDATION</h2>
+      <div class="cards-grid">
+        <div class="card-left">
+          <h3 class="card-heading-left">NON-NEGOTIABLES</h3>
+          <ul class="card-list card-list--dense">
+            <li>Off drinking &amp; smoking, as well as snacking.</li>
+            <li>Consistent weekly routines, planning, and breakdowns.</li>
+            <li>In the mornings watch and help Zach &amp; Dante run the office, get involved, ask questions.</li>
+            <li>Pay off £400 that is owed.</li>
+          </ul>
+        </div>
+        <div class="card-right">
+          <h3 class="card-heading-right">GOALS &amp; FOCUS FOR JANUARY</h3>
+          <ul class="card-list card-list--dense">
+            <li>Solidify the foundation that builds momentum for the rest of the year, "It takes 21 days to form a habit".</li>
+            <li>Do routines every day even when tired; if an uncontrollable happens on a certain day, complete the minimal routine when needed.</li>
+            <li>Rinse &amp; Repeat training system for sales, make it a subconscious system; aim is to have 1 leader by the end of January.</li>
+            <li>Have roughly £840 saved by the end of the month.</li>
+            <li>Hitting 12-20 consistently.</li>
+            <li>Gain 0.833 kg body weight.</li>
+          </ul>
+        </div>
+      </div>
+      <blockquote class="month1-quote">
+        "January is like Monday, this is where the momentum for the rest of the year starts, no half heartedness....Everything you wanted to change and achieve this year, ask yourself &ldquo;How badly do you want it?&rdquo;"
+      </blockquote>
+    </section>
+  </main>
+
+  <nav class="nav-bar" aria-label="Slide Navigation">
+    <button type="button" class="nav-btn" id="prevBtn" aria-label="Previous slide">Prev</button>
+    <span class="slide-counter" id="slideCounter" aria-live="polite">1 / 8</span>
+    <button type="button" class="nav-btn" id="nextBtn" aria-label="Next slide">Next</button>
+  </nav>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide-frame'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const counter = document.getElementById('slideCounter');
+      const viewport = document.getElementById('deckViewport');
+
+      let currentIndex = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+
+      function renderSlide(index) {
+        try {
+          currentIndex = Math.max(0, Math.min(slides.length - 1, index));
+          slides.forEach((slide, i) => {
+            slide.classList.toggle('is-active', i === currentIndex);
+          });
+          counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+          prevBtn.disabled = currentIndex === 0;
+          nextBtn.disabled = currentIndex === slides.length - 1;
+        } catch (err) {
+          console.error('Slide render error:', err);
+        }
+      }
+
+      prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight' || event.key === 'PageDown') {
+          renderSlide(currentIndex + 1);
+        } else if (event.key === 'ArrowLeft' || event.key === 'PageUp') {
+          renderSlide(currentIndex - 1);
+        }
+      });
+
+      viewport.addEventListener(
+        'touchstart',
+        (event) => {
+          if (!event.touches || event.touches.length === 0) return;
+          touchStartX = event.touches[0].clientX;
+          touchStartY = event.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      viewport.addEventListener(
+        'touchend',
+        (event) => {
+          if (!event.changedTouches || event.changedTouches.length === 0) return;
+          const dx = event.changedTouches[0].clientX - touchStartX;
+          const dy = event.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+            if (dx < 0) {
+              renderSlide(currentIndex + 1);
+            } else {
+              renderSlide(currentIndex - 1);
+            }
+          }
+        },
+        { passive: true }
+      );
+
+      renderSlide(0);
+    })();
+  </script>
+</body>
+</html>
